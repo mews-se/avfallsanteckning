@@ -3,7 +3,7 @@
 [![CI](https://github.com/mews-se/avfallsanteckning/actions/workflows/ci.yml/badge.svg)](https://github.com/mews-se/avfallsanteckning/actions/workflows/ci.yml)
 [![Image](https://github.com/mews-se/avfallsanteckning/actions/workflows/image.yml/badge.svg)](https://github.com/mews-se/avfallsanteckning/actions/workflows/image.yml)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
-![Python](https://img.shields.io/badge/Python_3.13-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python_3.14-3776AB?logo=python&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 [![licens](https://img.shields.io/badge/licens-MIT-green)](LICENSE)
 
