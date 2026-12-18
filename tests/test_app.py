@@ -136,6 +136,12 @@ class FormularTest(AppCase):
         self.assertIn("Välj en avfallskod", text)
         self.assertIn("Ange vikt", text)
 
+    def test_vikt_maste_vara_ett_andligt_tal(self):
+        for vikt in ("nan", "inf", "-inf", "1e999"):
+            svar = self.klient.post("/ny/producent", data={**PRODUCENT, "vikt_kg-1": vikt})
+            self.assertEqual(svar.status_code, 200)
+            self.assertIn("Ange vikt", svar.data.decode(), vikt)
+
     def test_orgnr_kontrolleras(self):
         svar = self.klient.post("/ny/producent", data={**PRODUCENT, "transportor_orgnr": "556111-1111"})
         self.assertIn("Ogiltigt org.nr: 556111-1111", svar.data.decode())

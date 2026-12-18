@@ -1,6 +1,7 @@
 import csv
 import io
 import json
+import math
 import mimetypes
 import secrets
 from datetime import date
@@ -224,9 +225,10 @@ def _radvarden(rad):
 
 def _tal(s):
     try:
-        return float(s.replace("\N{NO-BREAK SPACE}", "").replace(" ", "").replace(",", "."))
+        tal = float(s.replace("\N{NO-BREAK SPACE}", "").replace(" ", "").replace(",", "."))
     except ValueError:
         return None
+    return tal if math.isfinite(tal) else None
 
 
 def _datum(s):
