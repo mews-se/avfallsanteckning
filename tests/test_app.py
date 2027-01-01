@@ -5,10 +5,13 @@ import re
 import tempfile
 import unittest
 import zlib
+from datetime import datetime
 from pathlib import Path
+from unittest.mock import patch
 
 from avfallsanteckning import create_app
 from avfallsanteckning.installningar import STANDARD
+from avfallsanteckning.tid import TZ
 
 INSTALLNINGAR = {
     "namn": "Testbolaget AB",
@@ -92,6 +95,10 @@ def underskrifter(pdf):
 
 class AppCase(unittest.TestCase):
     def setUp(self):
+        # the note number and the list follow the current year
+        klocka = patch("avfallsanteckning.tid.nu", return_value=datetime(2026, 10, 7, 12, tzinfo=TZ))
+        klocka.start()
+        self.addCleanup(klocka.stop)
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         app = create_app(data_dir=Path(self.tmp.name) / "data")
